@@ -1,0 +1,315 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+/* =========================
+   BASE FONT SCALE
+========================= */
+html { font-size: 16px; }
+@media (max-width: 768px) { html { font-size: 17px; } }
+@media (max-width: 480px) { html { font-size: 18px; } }
+
+/* =========================
+   FULL SCREEN
+========================= */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+
+  background: url("https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&w=2000&q=80");
+  background-size: cover;
+  background-position: center;
+
+  filter: blur(16px) brightness(1.2);
+  transform: scale(1.1);
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.20),
+    rgba(120,180,255,0.25)
+  );
+}
+
+/* =========================
+   CLOUDS
+========================= */
+.cloud-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background: url("https://i.imgur.com/M7bjkUu.png");
+  background-repeat: repeat-x;
+  background-size: cover;
+
+  opacity: 0.35;
+  animation: moveClouds 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes moveClouds {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================
+   MAIN WRAPPER
+========================= */
+.chat-wrapper {
+  position: fixed;
+  inset: 3.5vh 3.5vw;
+
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(28px);
+
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.18);
+
+  overflow: hidden;
+
+  box-shadow: 0 25px 70px rgba(0,0,0,0.18);
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  padding: 18px;
+  text-align: center;
+
+  background: rgba(0,0,0,0.02);
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.logo {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.sub {
+  font-size: 0.75rem;
+  color: rgba(0,0,0,0.65);
+}
+
+/* =========================
+   CHAT BODY
+========================= */
+.chat-body {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================
+   CHAT BOX
+========================= */
+#chat-box {
+  flex: 1;
+  padding: 16px;
+
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+#chat-box::-webkit-scrollbar {
+  width: 0;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+.message {
+  max-width: 72%;
+  padding: 10px 14px;
+
+  border-radius: 16px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  animation: fadeIn 0.3s ease;
+}
+
+.user {
+  align-self: flex-end;
+  background: rgba(0,140,255,0.45);
+  color: #111;
+}
+
+.bot {
+  align-self: flex-start;
+  background: rgba(255,255,255,0.25);
+  color: #111;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   INPUT AREA
+========================= */
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255,255,255,0.06);
+}
+
+.input-glass {
+  flex: 1;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.input-glass input {
+  width: 100%;
+  padding: 12px;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: #111;
+  font-size: 0.875rem;
+
+  position: relative;
+  z-index: 2;
+}
+
+.wave {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+
+  top: 100%;
+  left: -20%;
+
+  background: rgba(255,255,255,0.22);
+  border-radius: 45%;
+  transition: 0.6s ease;
+
+  pointer-events: none;
+}
+
+.input-glass:hover .wave {
+  top: -45%;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+  width: 52px;
+  border: none;
+  border-radius: 14px;
+
+  background: rgba(0,140,255,0.6);
+  color: white;
+
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: rgba(0,140,255,0.85);
+  transform: scale(1.05);
+}
+
+/* =========================
+   5 DOT RAIL (FIXED)
+========================= */
+.scroll-dots {
+  width: 22px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+  padding-right: 10px;
+
+  pointer-events: none;
+
+  /* 🔥 IMPORTANT: hidden by default */
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.25s ease;
+}
+
+/* show only when JS adds class */
+.scroll-dots.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* dot base */
+.dot {
+  border-radius: 50%;
+  background: rgba(0,0,0,0.25);
+  transition: all 0.25s ease;
+}
+
+/* sizes */
+.d1, .d5 {
+  width: 7px;
+  height: 7px;
+  opacity: 0.4;
+}
+
+.d2, .d4 {
+  width: 7px;
+  height: 7px;
+  opacity: 0.6;
+}
+
+.d3 {
+  width: 7px;
+  height: 7px;
+  opacity: 1;
+}

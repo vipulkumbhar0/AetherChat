@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AetherChat</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="cloud-layer"></div>
+
+<div class="chat-wrapper">
+
+  <div class="header">
+    <div class="logo">AetherChat</div>
+    <div class="sub">Where prompts meet the cloud</div>
+  </div>
+
+  <!-- CHAT BODY (NEW LAYOUT FIX) -->
+  <div class="chat-body">
+
+    <div id="chat-box"></div>
+
+    <!-- DOTS RAIL (NO OVERLAP ANYMORE) -->
+    <div class="scroll-dots">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+      <div class="dot d4"></div>
+      <div class="dot d5"></div>
+    </div>
+
+  </div>
+
+  <div class="input-area">
+    <div class="input-glass">
+      <input id="messageInput" type="text" placeholder="Ask something..." />
+      <div class="wave"></div>
+    </div>
+
+    <button onclick="sendMessage()">➤</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
